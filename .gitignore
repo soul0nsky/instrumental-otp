@@ -1,0 +1,37 @@
+# Build output
+build/
+out/
+
+# Gradle wrapper cache
+.gradle/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Log files
+logs/
+*.log
+
+# OTP output file (runtime artifact)
+guard_otp_codes.txt
+
+# Evidence folder is always committed entirely
+!evidence/
+!evidence/**
+
+# Environment / secrets (NEVER commit these)
+.env
+src/main/resources/.env
+src/main/resources/db.properties
+src/main/resources/email.properties
+src/main/resources/sms.properties
+src/main/resources/telegram.properties
+
+# macOS
+.DS_Store
+
+# Docker volumes
+docker-data/

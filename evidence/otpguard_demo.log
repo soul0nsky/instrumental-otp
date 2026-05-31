@@ -1,0 +1,296 @@
+2026-05-31 21:05:03 INFO  [main] ru.mifi.otpguard.GuardLauncher - Starting OTP Guard Service on port 8080
+2026-05-31 21:05:03 INFO  [main] r.m.o.infrastructure.AppConfig - .env loaded from /Users/michael/Desktop/Keep IT/МИФИ/Семестр 2/СИРнЯ. Специализированные инструменты разработки на языке Java/_project/instrumental-otp/.env
+2026-05-31 21:05:03 INFO  [main] r.m.o.i.DataSourceManager - DB config loaded from environment variables
+2026-05-31 21:05:03 INFO  [main] ru.mifi.otpguard.GuardLauncher - Running DB migration...
+2026-05-31 21:05:04 INFO  [main] ru.mifi.otpguard.GuardLauncher - Migration applied
+2026-05-31 21:05:04 WARN  [main] r.m.o.delivery.MailDeliveryChannel - MailDeliveryChannel: email.properties not fully set – emulation mode
+2026-05-31 21:05:04 DEBUG [main] r.m.o.delivery.DeliveryDispatcher - Registered delivery channel: EMAIL
+2026-05-31 21:05:04 INFO  [main] r.m.o.delivery.SmsDeliveryChannel - SmsDeliveryChannel configured: localhost:2775
+2026-05-31 21:05:04 DEBUG [main] r.m.o.delivery.DeliveryDispatcher - Registered delivery channel: SMS
+2026-05-31 21:05:04 WARN  [main] r.m.o.d.TelegramDeliveryChannel - TelegramDeliveryChannel: token/chatId not set – emulation mode
+2026-05-31 21:05:04 DEBUG [main] r.m.o.delivery.DeliveryDispatcher - Registered delivery channel: TELEGRAM
+2026-05-31 21:05:04 DEBUG [main] r.m.o.delivery.DeliveryDispatcher - Registered delivery channel: FILE
+2026-05-31 21:05:04 INFO  [main] r.m.otpguard.core.ProtectionService - Expiry watcher started, interval=60s
+2026-05-31 21:05:04 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/register
+2026-05-31 21:05:04 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/login
+2026-05-31 21:05:04 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/otp/generate
+2026-05-31 21:05:04 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/otp/validate
+2026-05-31 21:05:04 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/admin/config
+2026-05-31 21:05:04 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/admin/users
+2026-05-31 21:05:04 INFO  [main] ru.mifi.otpguard.GuardLauncher - OTP Guard running at http://localhost:8080/api
+2026-05-31 21:05:04 INFO  [main] ru.mifi.otpguard.GuardLauncher - Admin account already exists
+2026-05-31 21:05:44 INFO  [pool-1-thread-1] r.m.o.server.RegistrationEndpoint - → POST /api/register
+2026-05-31 21:05:44 WARN  [pool-1-thread-1] r.m.o.server.RegistrationEndpoint - POST /api/register → 400 username may only contain letters, digits and underscore
+2026-05-31 21:05:45 INFO  [pool-1-thread-1] r.m.o.server.RegistrationEndpoint - ← POST /api/register 400 (29ms)
+2026-05-31 21:05:57 INFO  [pool-1-thread-3] r.m.o.server.RegistrationEndpoint - → POST /api/register
+2026-05-31 21:05:58 DEBUG [pool-1-thread-3] r.m.o.repository.AccountRepository - Account persisted: login=javanSMS
+2026-05-31 21:05:58 INFO  [pool-1-thread-3] r.mifi.otpguard.core.AccountService - Account registered: login=javanSMS, role=USER
+2026-05-31 21:05:58 INFO  [pool-1-thread-3] r.m.o.server.RegistrationEndpoint - Account registered: javanSMS
+2026-05-31 21:05:58 INFO  [pool-1-thread-3] r.m.o.server.RegistrationEndpoint - ← POST /api/register 201 (250ms)
+2026-05-31 21:06:05 INFO  [pool-1-thread-5] r.mifi.otpguard.server.AuthEndpoint - → POST /api/login
+2026-05-31 21:06:06 INFO  [pool-1-thread-5] r.mifi.otpguard.core.AccountService - Account authenticated: login=javan
+2026-05-31 21:06:06 INFO  [pool-1-thread-5] ru.mifi.otpguard.auth.TokenManager - TokenManager initialised, token lifetime: 86400000 ms
+2026-05-31 21:06:06 INFO  [pool-1-thread-5] r.mifi.otpguard.server.AuthEndpoint - Account authenticated: javan
+2026-05-31 21:06:06 INFO  [pool-1-thread-5] r.mifi.otpguard.server.AuthEndpoint - ← POST /api/login 200 (253ms)
+2026-05-31 21:06:18 INFO  [pool-1-thread-7] r.m.o.server.CodeGenerationEndpoint - → POST /api/otp/generate
+2026-05-31 21:06:18 INFO  [pool-1-thread-7] org.jsmpp.session.SMPPSession - Connected from port 50669 to localhost/127.0.0.1:2775
+2026-05-31 21:06:18 INFO  [PDUReaderWorker-f4438a54] org.jsmpp.session.SMPPSession - Starting PDUReaderWorker
+2026-05-31 21:06:18 INFO  [pool-1-thread-7] r.m.o.delivery.SmsDeliveryChannel - SMS sent to +79779876543
+2026-05-31 21:06:18 INFO  [PDUReaderWorker-f4438a54] org.jsmpp.session.SMPPSession - Reading PDU session f4438a54 in state BOUND_TX: null
+2026-05-31 21:06:18 DEBUG [pool-1-thread-7] r.m.o.r.ProtectionCodeRepository - ProtectionCode persisted: id=4, operationRef=sms-real-001
+2026-05-31 21:06:18 INFO  [pool-1-thread-7] r.m.otpguard.core.ProtectionService - Protection code issued: account=2, operation=sms-real-001, channel=SMS, expiresAt=2026-05-31T18:11:18.158992Z
+2026-05-31 21:06:18 INFO  [pool-1-thread-7] r.m.o.server.CodeGenerationEndpoint - Code issued: account=2, operation=sms-real-001, channel=SMS
+2026-05-31 21:06:18 INFO  [pool-1-thread-7] r.m.o.server.CodeGenerationEndpoint - ← POST /api/otp/generate 201 (67ms)
+2026-05-31 21:12:04 INFO  [expiry-watcher] r.m.o.r.ProtectionCodeRepository - Expired 1 outdated protection codes
+2026-05-31 21:12:04 INFO  [expiry-watcher] r.m.otpguard.core.ProtectionService - Expiry sweep: 1 codes marked EXPIRED
+2026-05-31 21:12:47 INFO  [shutdown-hook] ru.mifi.otpguard.GuardLauncher - Shutting down OTP Guard...
+2026-05-31 21:12:52 INFO  [shutdown-hook] r.m.otpguard.core.ProtectionService - Expiry watcher stopped
+2026-05-31 21:12:52 INFO  [shutdown-hook] ru.mifi.otpguard.GuardLauncher - OTP Guard stopped
+2026-05-31 21:13:59 INFO  [main] ru.mifi.otpguard.GuardLauncher - Starting OTP Guard Service on port 8080
+2026-05-31 21:13:59 INFO  [main] r.m.o.infrastructure.AppConfig - .env loaded from /Users/michael/Desktop/Keep IT/МИФИ/Семестр 2/СИРнЯ. Специализированные инструменты разработки на языке Java/_project/instrumental-otp/.env
+2026-05-31 21:13:59 INFO  [main] r.m.o.i.DataSourceManager - DB config loaded from environment variables
+2026-05-31 21:13:59 INFO  [main] ru.mifi.otpguard.GuardLauncher - Running DB migration...
+2026-05-31 21:13:59 INFO  [main] ru.mifi.otpguard.GuardLauncher - Migration applied
+2026-05-31 21:13:59 INFO  [main] r.m.o.delivery.MailDeliveryChannel - MailDeliveryChannel configured for: test@example.com
+2026-05-31 21:13:59 DEBUG [main] r.m.o.delivery.DeliveryDispatcher - Registered delivery channel: EMAIL
+2026-05-31 21:13:59 INFO  [main] r.m.o.delivery.SmsDeliveryChannel - SmsDeliveryChannel configured: localhost:2775
+2026-05-31 21:13:59 DEBUG [main] r.m.o.delivery.DeliveryDispatcher - Registered delivery channel: SMS
+2026-05-31 21:13:59 WARN  [main] r.m.o.d.TelegramDeliveryChannel - TelegramDeliveryChannel: token/chatId not set – emulation mode
+2026-05-31 21:13:59 DEBUG [main] r.m.o.delivery.DeliveryDispatcher - Registered delivery channel: TELEGRAM
+2026-05-31 21:13:59 DEBUG [main] r.m.o.delivery.DeliveryDispatcher - Registered delivery channel: FILE
+2026-05-31 21:13:59 INFO  [main] r.m.otpguard.core.ProtectionService - Expiry watcher started, interval=60s
+2026-05-31 21:13:59 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/register
+2026-05-31 21:13:59 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/login
+2026-05-31 21:13:59 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/otp/generate
+2026-05-31 21:13:59 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/otp/validate
+2026-05-31 21:13:59 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/admin/config
+2026-05-31 21:13:59 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/admin/users
+2026-05-31 21:13:59 INFO  [main] ru.mifi.otpguard.GuardLauncher - OTP Guard running at http://localhost:8080/api
+2026-05-31 21:13:59 INFO  [main] ru.mifi.otpguard.GuardLauncher - Admin account already exists
+2026-05-31 21:14:19 INFO  [pool-1-thread-1] r.mifi.otpguard.server.AuthEndpoint - → POST /api/login
+2026-05-31 21:14:19 INFO  [pool-1-thread-1] r.mifi.otpguard.core.AccountService - Account authenticated: login=javan
+2026-05-31 21:14:19 INFO  [pool-1-thread-1] ru.mifi.otpguard.auth.TokenManager - TokenManager initialised, token lifetime: 86400000 ms
+2026-05-31 21:14:19 INFO  [pool-1-thread-1] r.mifi.otpguard.server.AuthEndpoint - Account authenticated: javan
+2026-05-31 21:14:19 INFO  [pool-1-thread-1] r.mifi.otpguard.server.AuthEndpoint - ← POST /api/login 200 (273ms)
+2026-05-31 21:14:43 INFO  [pool-1-thread-3] r.mifi.otpguard.server.AuthEndpoint - → POST /api/login
+2026-05-31 21:14:43 WARN  [pool-1-thread-3] r.mifi.otpguard.core.AccountService - Authentication attempt with unknown login: javanEMAIL
+2026-05-31 21:14:43 WARN  [pool-1-thread-3] r.mifi.otpguard.server.AuthEndpoint - POST /api/login → 401 Invalid credentials
+2026-05-31 21:14:43 INFO  [pool-1-thread-3] r.mifi.otpguard.server.AuthEndpoint - ← POST /api/login 401 (11ms)
+2026-05-31 21:14:58 INFO  [pool-1-thread-5] r.mifi.otpguard.server.AuthEndpoint - → POST /api/login
+2026-05-31 21:14:58 WARN  [pool-1-thread-5] r.mifi.otpguard.core.AccountService - Authentication attempt with unknown login: javanEMAIL
+2026-05-31 21:14:58 WARN  [pool-1-thread-5] r.mifi.otpguard.server.AuthEndpoint - POST /api/login → 401 Invalid credentials
+2026-05-31 21:14:58 INFO  [pool-1-thread-5] r.mifi.otpguard.server.AuthEndpoint - ← POST /api/login 401 (11ms)
+2026-05-31 21:15:40 INFO  [shutdown-hook] ru.mifi.otpguard.GuardLauncher - Shutting down OTP Guard...
+2026-05-31 21:15:45 INFO  [shutdown-hook] r.m.otpguard.core.ProtectionService - Expiry watcher stopped
+2026-05-31 21:15:45 INFO  [shutdown-hook] ru.mifi.otpguard.GuardLauncher - OTP Guard stopped
+2026-05-31 21:15:54 INFO  [main] ru.mifi.otpguard.GuardLauncher - Starting OTP Guard Service on port 8080
+2026-05-31 21:15:54 INFO  [main] r.m.o.infrastructure.AppConfig - .env loaded from /Users/michael/Desktop/Keep IT/МИФИ/Семестр 2/СИРнЯ. Специализированные инструменты разработки на языке Java/_project/instrumental-otp/.env
+2026-05-31 21:15:54 INFO  [main] r.m.o.i.DataSourceManager - DB config loaded from environment variables
+2026-05-31 21:15:54 INFO  [main] ru.mifi.otpguard.GuardLauncher - Running DB migration...
+2026-05-31 21:15:54 INFO  [main] ru.mifi.otpguard.GuardLauncher - Migration applied
+2026-05-31 21:15:54 INFO  [main] r.m.o.delivery.MailDeliveryChannel - MailDeliveryChannel configured for: test@example.com
+2026-05-31 21:15:54 DEBUG [main] r.m.o.delivery.DeliveryDispatcher - Registered delivery channel: EMAIL
+2026-05-31 21:15:54 INFO  [main] r.m.o.delivery.SmsDeliveryChannel - SmsDeliveryChannel configured: localhost:2775
+2026-05-31 21:15:54 DEBUG [main] r.m.o.delivery.DeliveryDispatcher - Registered delivery channel: SMS
+2026-05-31 21:15:54 WARN  [main] r.m.o.d.TelegramDeliveryChannel - TelegramDeliveryChannel: token/chatId not set – emulation mode
+2026-05-31 21:15:54 DEBUG [main] r.m.o.delivery.DeliveryDispatcher - Registered delivery channel: TELEGRAM
+2026-05-31 21:15:54 DEBUG [main] r.m.o.delivery.DeliveryDispatcher - Registered delivery channel: FILE
+2026-05-31 21:15:54 INFO  [main] r.m.otpguard.core.ProtectionService - Expiry watcher started, interval=60s
+2026-05-31 21:15:55 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/register
+2026-05-31 21:15:55 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/login
+2026-05-31 21:15:55 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/otp/generate
+2026-05-31 21:15:55 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/otp/validate
+2026-05-31 21:15:55 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/admin/config
+2026-05-31 21:15:55 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/admin/users
+2026-05-31 21:15:55 INFO  [main] ru.mifi.otpguard.GuardLauncher - OTP Guard running at http://localhost:8080/api
+2026-05-31 21:15:55 INFO  [main] ru.mifi.otpguard.GuardLauncher - Admin account already exists
+2026-05-31 21:15:59 INFO  [shutdown-hook] ru.mifi.otpguard.GuardLauncher - Shutting down OTP Guard...
+2026-05-31 21:16:02 INFO  [main] ru.mifi.otpguard.GuardLauncher - Starting OTP Guard Service on port 8080
+2026-05-31 21:16:02 INFO  [main] r.m.o.infrastructure.AppConfig - .env loaded from /Users/michael/Desktop/Keep IT/МИФИ/Семестр 2/СИРнЯ. Специализированные инструменты разработки на языке Java/_project/instrumental-otp/.env
+2026-05-31 21:16:02 INFO  [main] r.m.o.i.DataSourceManager - DB config loaded from environment variables
+2026-05-31 21:16:02 INFO  [main] ru.mifi.otpguard.GuardLauncher - Running DB migration...
+2026-05-31 21:16:02 INFO  [main] ru.mifi.otpguard.GuardLauncher - Migration applied
+2026-05-31 21:16:02 INFO  [main] r.m.o.delivery.MailDeliveryChannel - MailDeliveryChannel configured for: test@example.com
+2026-05-31 21:16:02 DEBUG [main] r.m.o.delivery.DeliveryDispatcher - Registered delivery channel: EMAIL
+2026-05-31 21:16:02 INFO  [main] r.m.o.delivery.SmsDeliveryChannel - SmsDeliveryChannel configured: localhost:2775
+2026-05-31 21:16:02 DEBUG [main] r.m.o.delivery.DeliveryDispatcher - Registered delivery channel: SMS
+2026-05-31 21:16:02 WARN  [main] r.m.o.d.TelegramDeliveryChannel - TelegramDeliveryChannel: token/chatId not set – emulation mode
+2026-05-31 21:16:02 DEBUG [main] r.m.o.delivery.DeliveryDispatcher - Registered delivery channel: TELEGRAM
+2026-05-31 21:16:02 DEBUG [main] r.m.o.delivery.DeliveryDispatcher - Registered delivery channel: FILE
+2026-05-31 21:16:02 INFO  [main] r.m.otpguard.core.ProtectionService - Expiry watcher started, interval=60s
+2026-05-31 21:16:02 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/register
+2026-05-31 21:16:02 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/login
+2026-05-31 21:16:02 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/otp/generate
+2026-05-31 21:16:02 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/otp/validate
+2026-05-31 21:16:02 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/admin/config
+2026-05-31 21:16:02 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/admin/users
+2026-05-31 21:16:02 INFO  [main] ru.mifi.otpguard.GuardLauncher - OTP Guard running at http://localhost:8080/api
+2026-05-31 21:16:02 INFO  [main] ru.mifi.otpguard.GuardLauncher - Admin account already exists
+2026-05-31 21:16:04 INFO  [shutdown-hook] r.m.otpguard.core.ProtectionService - Expiry watcher stopped
+2026-05-31 21:16:04 INFO  [shutdown-hook] ru.mifi.otpguard.GuardLauncher - OTP Guard stopped
+2026-05-31 21:16:30 INFO  [pool-1-thread-1] r.mifi.otpguard.server.AuthEndpoint - → POST /api/login
+2026-05-31 21:16:30 WARN  [pool-1-thread-1] r.mifi.otpguard.core.AccountService - Authentication attempt with unknown login: javanEMAIL
+2026-05-31 21:16:30 WARN  [pool-1-thread-1] r.mifi.otpguard.server.AuthEndpoint - POST /api/login → 401 Invalid credentials
+2026-05-31 21:16:30 INFO  [pool-1-thread-1] r.mifi.otpguard.server.AuthEndpoint - ← POST /api/login 401 (37ms)
+2026-05-31 21:17:36 INFO  [pool-1-thread-3] r.m.o.server.RegistrationEndpoint - → POST /api/register
+2026-05-31 21:17:37 DEBUG [pool-1-thread-3] r.m.o.repository.AccountRepository - Account persisted: login=javanEMAIL
+2026-05-31 21:17:37 INFO  [pool-1-thread-3] r.mifi.otpguard.core.AccountService - Account registered: login=javanEMAIL, role=USER
+2026-05-31 21:17:37 INFO  [pool-1-thread-3] r.m.o.server.RegistrationEndpoint - Account registered: javanEMAIL
+2026-05-31 21:17:37 INFO  [pool-1-thread-3] r.m.o.server.RegistrationEndpoint - ← POST /api/register 201 (265ms)
+2026-05-31 21:17:45 INFO  [pool-1-thread-5] r.mifi.otpguard.server.AuthEndpoint - → POST /api/login
+2026-05-31 21:17:45 INFO  [pool-1-thread-5] r.mifi.otpguard.core.AccountService - Account authenticated: login=javanEMAIL
+2026-05-31 21:17:45 INFO  [pool-1-thread-5] ru.mifi.otpguard.auth.TokenManager - TokenManager initialised, token lifetime: 86400000 ms
+2026-05-31 21:17:45 INFO  [pool-1-thread-5] r.mifi.otpguard.server.AuthEndpoint - Account authenticated: javanEMAIL
+2026-05-31 21:17:45 INFO  [pool-1-thread-5] r.mifi.otpguard.server.AuthEndpoint - ← POST /api/login 200 (251ms)
+2026-05-31 21:17:50 INFO  [pool-1-thread-7] r.m.o.server.CodeGenerationEndpoint - → POST /api/otp/generate
+2026-05-31 21:17:50 INFO  [pool-1-thread-7] r.m.o.delivery.MailDeliveryChannel - Email sent to javan@example.com
+2026-05-31 21:17:50 DEBUG [pool-1-thread-7] r.m.o.r.ProtectionCodeRepository - ProtectionCode persisted: id=5, operationRef=email-real-001
+2026-05-31 21:17:50 INFO  [pool-1-thread-7] r.m.otpguard.core.ProtectionService - Protection code issued: account=4, operation=email-real-001, channel=EMAIL, expiresAt=2026-05-31T18:22:50.761235Z
+2026-05-31 21:17:50 INFO  [pool-1-thread-7] r.m.o.server.CodeGenerationEndpoint - Code issued: account=4, operation=email-real-001, channel=EMAIL
+2026-05-31 21:17:50 INFO  [pool-1-thread-7] r.m.o.server.CodeGenerationEndpoint - ← POST /api/otp/generate 201 (71ms)
+2026-05-31 21:20:12 INFO  [shutdown-hook] ru.mifi.otpguard.GuardLauncher - Shutting down OTP Guard...
+2026-05-31 21:20:17 INFO  [shutdown-hook] r.m.otpguard.core.ProtectionService - Expiry watcher stopped
+2026-05-31 21:20:17 INFO  [shutdown-hook] ru.mifi.otpguard.GuardLauncher - OTP Guard stopped
+2026-05-31 21:24:38 INFO  [main] ru.mifi.otpguard.GuardLauncher - Starting OTP Guard Service on port 8080
+2026-05-31 21:24:38 INFO  [main] r.m.o.infrastructure.AppConfig - .env loaded from /Users/michael/Desktop/Keep IT/МИФИ/Семестр 2/СИРнЯ. Специализированные инструменты разработки на языке Java/_project/instrumental-otp/.env
+2026-05-31 21:24:38 INFO  [main] r.m.o.i.DataSourceManager - DB config loaded from environment variables
+2026-05-31 21:24:38 INFO  [main] ru.mifi.otpguard.GuardLauncher - Running DB migration...
+2026-05-31 21:24:38 INFO  [main] ru.mifi.otpguard.GuardLauncher - Migration applied
+2026-05-31 21:24:38 INFO  [main] r.m.o.delivery.MailDeliveryChannel - MailDeliveryChannel configured for: test@example.com
+2026-05-31 21:24:38 DEBUG [main] r.m.o.delivery.DeliveryDispatcher - Registered delivery channel: EMAIL
+2026-05-31 21:24:38 INFO  [main] r.m.o.delivery.SmsDeliveryChannel - SmsDeliveryChannel configured: localhost:2775
+2026-05-31 21:24:38 DEBUG [main] r.m.o.delivery.DeliveryDispatcher - Registered delivery channel: SMS
+2026-05-31 21:24:38 INFO  [main] r.m.o.d.TelegramDeliveryChannel - TelegramDeliveryChannel configured, chatId=441120221
+2026-05-31 21:24:38 DEBUG [main] r.m.o.delivery.DeliveryDispatcher - Registered delivery channel: TELEGRAM
+2026-05-31 21:24:38 DEBUG [main] r.m.o.delivery.DeliveryDispatcher - Registered delivery channel: FILE
+2026-05-31 21:24:38 INFO  [main] r.m.otpguard.core.ProtectionService - Expiry watcher started, interval=60s
+2026-05-31 21:24:38 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/register
+2026-05-31 21:24:38 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/login
+2026-05-31 21:24:38 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/otp/generate
+2026-05-31 21:24:38 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/otp/validate
+2026-05-31 21:24:38 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/admin/config
+2026-05-31 21:24:38 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/admin/users
+2026-05-31 21:24:38 INFO  [main] ru.mifi.otpguard.GuardLauncher - OTP Guard running at http://localhost:8080/api
+2026-05-31 21:24:38 INFO  [main] ru.mifi.otpguard.GuardLauncher - Admin account already exists
+2026-05-31 21:24:39 INFO  [shutdown-hook] ru.mifi.otpguard.GuardLauncher - Shutting down OTP Guard...
+2026-05-31 21:24:44 INFO  [shutdown-hook] r.m.otpguard.core.ProtectionService - Expiry watcher stopped
+2026-05-31 21:24:44 INFO  [shutdown-hook] ru.mifi.otpguard.GuardLauncher - OTP Guard stopped
+2026-05-31 21:24:46 INFO  [main] ru.mifi.otpguard.GuardLauncher - Starting OTP Guard Service on port 8080
+2026-05-31 21:24:46 INFO  [main] r.m.o.infrastructure.AppConfig - .env loaded from /Users/michael/Desktop/Keep IT/МИФИ/Семестр 2/СИРнЯ. Специализированные инструменты разработки на языке Java/_project/instrumental-otp/.env
+2026-05-31 21:24:46 INFO  [main] r.m.o.i.DataSourceManager - DB config loaded from environment variables
+2026-05-31 21:24:46 INFO  [main] ru.mifi.otpguard.GuardLauncher - Running DB migration...
+2026-05-31 21:24:46 INFO  [main] ru.mifi.otpguard.GuardLauncher - Migration applied
+2026-05-31 21:24:46 INFO  [main] r.m.o.delivery.MailDeliveryChannel - MailDeliveryChannel configured for: test@example.com
+2026-05-31 21:24:46 DEBUG [main] r.m.o.delivery.DeliveryDispatcher - Registered delivery channel: EMAIL
+2026-05-31 21:24:46 INFO  [main] r.m.o.delivery.SmsDeliveryChannel - SmsDeliveryChannel configured: localhost:2775
+2026-05-31 21:24:46 DEBUG [main] r.m.o.delivery.DeliveryDispatcher - Registered delivery channel: SMS
+2026-05-31 21:24:46 INFO  [main] r.m.o.d.TelegramDeliveryChannel - TelegramDeliveryChannel configured, chatId=441120221
+2026-05-31 21:24:46 DEBUG [main] r.m.o.delivery.DeliveryDispatcher - Registered delivery channel: TELEGRAM
+2026-05-31 21:24:46 DEBUG [main] r.m.o.delivery.DeliveryDispatcher - Registered delivery channel: FILE
+2026-05-31 21:24:46 INFO  [main] r.m.otpguard.core.ProtectionService - Expiry watcher started, interval=60s
+2026-05-31 21:24:46 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/register
+2026-05-31 21:24:46 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/login
+2026-05-31 21:24:46 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/otp/generate
+2026-05-31 21:24:46 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/otp/validate
+2026-05-31 21:24:46 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/admin/config
+2026-05-31 21:24:46 DEBUG [main] r.mifi.otpguard.server.RequestRouter - Route registered: /api/admin/users
+2026-05-31 21:24:46 INFO  [main] ru.mifi.otpguard.GuardLauncher - OTP Guard running at http://localhost:8080/api
+2026-05-31 21:24:46 INFO  [main] ru.mifi.otpguard.GuardLauncher - Admin account already exists
+2026-05-31 21:25:10 INFO  [pool-1-thread-1] r.m.o.server.AdminUsersEndpoint - → GET /api/admin/users/
+2026-05-31 21:25:10 WARN  [pool-1-thread-1] r.m.o.server.AdminUsersEndpoint - GET /api/admin/users/ → 401 Unauthorized
+2026-05-31 21:25:10 INFO  [pool-1-thread-1] r.m.o.server.AdminUsersEndpoint - ← GET /api/admin/users/ 401 (26ms)
+2026-05-31 21:25:10 WARN  [pool-1-thread-2] r.mifi.otpguard.server.RequestRouter - No route for: GET /apple-touch-icon-precomposed.png
+2026-05-31 21:25:10 WARN  [pool-1-thread-3] r.mifi.otpguard.server.RequestRouter - No route for: GET /favicon.ico
+2026-05-31 21:25:10 WARN  [pool-1-thread-4] r.mifi.otpguard.server.RequestRouter - No route for: GET /apple-touch-icon.png
+2026-05-31 21:25:10 WARN  [pool-1-thread-5] r.mifi.otpguard.server.RequestRouter - No route for: GET /favicon.ico
+2026-05-31 21:25:14 INFO  [pool-1-thread-6] r.m.o.server.RegistrationEndpoint - → POST /api/register
+2026-05-31 21:25:14 DEBUG [pool-1-thread-6] r.m.o.repository.AccountRepository - Account persisted: login=javanTG
+2026-05-31 21:25:14 INFO  [pool-1-thread-6] r.mifi.otpguard.core.AccountService - Account registered: login=javanTG, role=USER
+2026-05-31 21:25:14 INFO  [pool-1-thread-6] r.m.o.server.RegistrationEndpoint - Account registered: javanTG
+2026-05-31 21:25:14 INFO  [pool-1-thread-6] r.m.o.server.RegistrationEndpoint - ← POST /api/register 201 (262ms)
+2026-05-31 21:25:23 INFO  [pool-1-thread-8] r.mifi.otpguard.server.AuthEndpoint - → POST /api/login
+2026-05-31 21:25:23 INFO  [pool-1-thread-8] r.mifi.otpguard.core.AccountService - Account authenticated: login=javanTG
+2026-05-31 21:25:23 INFO  [pool-1-thread-8] ru.mifi.otpguard.auth.TokenManager - TokenManager initialised, token lifetime: 86400000 ms
+2026-05-31 21:25:23 INFO  [pool-1-thread-8] r.mifi.otpguard.server.AuthEndpoint - Account authenticated: javanTG
+2026-05-31 21:25:23 INFO  [pool-1-thread-8] r.mifi.otpguard.server.AuthEndpoint - ← POST /api/login 200 (256ms)
+2026-05-31 21:25:29 INFO  [pool-1-thread-10] r.m.o.server.CodeGenerationEndpoint - → POST /api/otp/generate
+2026-05-31 21:25:30 INFO  [pool-1-thread-10] r.m.o.d.TelegramDeliveryChannel - Telegram message sent to chatId=441120221
+2026-05-31 21:25:30 DEBUG [pool-1-thread-10] r.m.o.r.ProtectionCodeRepository - ProtectionCode persisted: id=6, operationRef=tg-real-001
+2026-05-31 21:25:30 INFO  [pool-1-thread-10] r.m.otpguard.core.ProtectionService - Protection code issued: account=5, operation=tg-real-001, channel=TELEGRAM, expiresAt=2026-05-31T18:30:29.615557Z
+2026-05-31 21:25:30 INFO  [pool-1-thread-10] r.m.o.server.CodeGenerationEndpoint - Code issued: account=5, operation=tg-real-001, channel=TELEGRAM
+2026-05-31 21:25:30 INFO  [pool-1-thread-10] r.m.o.server.CodeGenerationEndpoint - ← POST /api/otp/generate 201 (521ms)
+2026-05-31 21:25:46 INFO  [expiry-watcher] r.m.o.r.ProtectionCodeRepository - Expired 1 outdated protection codes
+2026-05-31 21:25:46 INFO  [expiry-watcher] r.m.otpguard.core.ProtectionService - Expiry sweep: 1 codes marked EXPIRED
+2026-05-31 21:26:40 INFO  [pool-1-thread-4] r.mifi.otpguard.server.AuthEndpoint - → POST /api/login
+2026-05-31 21:26:40 INFO  [pool-1-thread-4] r.mifi.otpguard.core.AccountService - Account authenticated: login=javan
+2026-05-31 21:26:40 INFO  [pool-1-thread-4] r.mifi.otpguard.server.AuthEndpoint - Account authenticated: javan
+2026-05-31 21:26:40 INFO  [pool-1-thread-4] r.mifi.otpguard.server.AuthEndpoint - ← POST /api/login 200 (231ms)
+2026-05-31 21:26:47 INFO  [pool-1-thread-6] r.m.o.server.CodeGenerationEndpoint - → POST /api/otp/generate
+2026-05-31 21:26:47 INFO  [pool-1-thread-6] r.m.o.delivery.FileDeliveryChannel - Code written to guard_otp_codes.txt for account=javan
+2026-05-31 21:26:47 DEBUG [pool-1-thread-6] r.m.o.r.ProtectionCodeRepository - ProtectionCode persisted: id=7, operationRef=file-real-002
+2026-05-31 21:26:47 INFO  [pool-1-thread-6] r.m.otpguard.core.ProtectionService - Protection code issued: account=2, operation=file-real-002, channel=FILE, expiresAt=2026-05-31T18:31:47.305714Z
+2026-05-31 21:26:47 INFO  [pool-1-thread-6] r.m.o.server.CodeGenerationEndpoint - Code issued: account=2, operation=file-real-002, channel=FILE
+2026-05-31 21:26:47 INFO  [pool-1-thread-6] r.m.o.server.CodeGenerationEndpoint - ← POST /api/otp/generate 201 (24ms)
+2026-05-31 21:30:19 INFO  [pool-1-thread-8] r.m.o.server.RegistrationEndpoint - → POST /api/register
+2026-05-31 21:30:19 WARN  [pool-1-thread-8] r.m.o.server.RegistrationEndpoint - POST /api/register → 409 Account with login 'javan' already exists
+2026-05-31 21:30:19 INFO  [pool-1-thread-8] r.m.o.server.RegistrationEndpoint - ← POST /api/register 409 (15ms)
+2026-05-31 21:30:20 INFO  [pool-1-thread-10] r.mifi.otpguard.server.AuthEndpoint - → POST /api/login
+2026-05-31 21:30:20 INFO  [pool-1-thread-10] r.mifi.otpguard.core.AccountService - Account authenticated: login=javan
+2026-05-31 21:30:20 INFO  [pool-1-thread-10] r.mifi.otpguard.server.AuthEndpoint - Account authenticated: javan
+2026-05-31 21:30:20 INFO  [pool-1-thread-10] r.mifi.otpguard.server.AuthEndpoint - ← POST /api/login 200 (219ms)
+2026-05-31 21:30:20 INFO  [pool-1-thread-2] r.m.o.server.CodeGenerationEndpoint - → POST /api/otp/generate
+2026-05-31 21:30:20 INFO  [pool-1-thread-2] r.m.o.delivery.FileDeliveryChannel - Code written to guard_otp_codes.txt for account=javan
+2026-05-31 21:30:20 DEBUG [pool-1-thread-2] r.m.o.r.ProtectionCodeRepository - ProtectionCode persisted: id=8, operationRef=demo-file-001
+2026-05-31 21:30:20 INFO  [pool-1-thread-2] r.m.otpguard.core.ProtectionService - Protection code issued: account=2, operation=demo-file-001, channel=FILE, expiresAt=2026-05-31T18:35:20.293322Z
+2026-05-31 21:30:20 INFO  [pool-1-thread-2] r.m.o.server.CodeGenerationEndpoint - Code issued: account=2, operation=demo-file-001, channel=FILE
+2026-05-31 21:30:20 INFO  [pool-1-thread-2] r.m.o.server.CodeGenerationEndpoint - ← POST /api/otp/generate 201 (23ms)
+2026-05-31 21:30:20 INFO  [pool-1-thread-4] r.m.o.server.CodeGenerationEndpoint - → POST /api/otp/generate
+2026-05-31 21:30:20 INFO  [pool-1-thread-4] r.m.o.delivery.MailDeliveryChannel - Email sent to javan@example.com
+2026-05-31 21:30:20 DEBUG [pool-1-thread-4] r.m.o.r.ProtectionCodeRepository - ProtectionCode persisted: id=9, operationRef=demo-email-001
+2026-05-31 21:30:20 INFO  [pool-1-thread-4] r.m.otpguard.core.ProtectionService - Protection code issued: account=2, operation=demo-email-001, channel=EMAIL, expiresAt=2026-05-31T18:35:20.329053Z
+2026-05-31 21:30:20 INFO  [pool-1-thread-4] r.m.o.server.CodeGenerationEndpoint - Code issued: account=2, operation=demo-email-001, channel=EMAIL
+2026-05-31 21:30:20 INFO  [pool-1-thread-4] r.m.o.server.CodeGenerationEndpoint - ← POST /api/otp/generate 201 (44ms)
+2026-05-31 21:30:20 INFO  [pool-1-thread-6] r.m.o.server.CodeGenerationEndpoint - → POST /api/otp/generate
+2026-05-31 21:30:20 INFO  [pool-1-thread-6] org.jsmpp.session.SMPPSession - Connected from port 54667 to localhost/127.0.0.1:2775
+2026-05-31 21:30:20 INFO  [PDUReaderWorker-bbca3d50] org.jsmpp.session.SMPPSession - Starting PDUReaderWorker
+2026-05-31 21:30:20 INFO  [pool-1-thread-6] r.m.o.delivery.SmsDeliveryChannel - SMS sent to +79779876543
+2026-05-31 21:30:20 INFO  [PDUReaderWorker-bbca3d50] org.jsmpp.session.SMPPSession - Reading PDU session bbca3d50 in state BOUND_TX: null
+2026-05-31 21:30:20 DEBUG [pool-1-thread-6] r.m.o.r.ProtectionCodeRepository - ProtectionCode persisted: id=10, operationRef=demo-sms-001
+2026-05-31 21:30:20 INFO  [pool-1-thread-6] r.m.otpguard.core.ProtectionService - Protection code issued: account=2, operation=demo-sms-001, channel=SMS, expiresAt=2026-05-31T18:35:20.384109Z
+2026-05-31 21:30:20 INFO  [pool-1-thread-6] r.m.o.server.CodeGenerationEndpoint - Code issued: account=2, operation=demo-sms-001, channel=SMS
+2026-05-31 21:30:20 INFO  [pool-1-thread-6] r.m.o.server.CodeGenerationEndpoint - ← POST /api/otp/generate 201 (52ms)
+2026-05-31 21:30:20 INFO  [pool-1-thread-8] r.m.o.server.CodeGenerationEndpoint - → POST /api/otp/generate
+2026-05-31 21:30:20 INFO  [pool-1-thread-8] r.m.o.d.TelegramDeliveryChannel - Telegram message sent to chatId=441120221
+2026-05-31 21:30:20 DEBUG [pool-1-thread-8] r.m.o.r.ProtectionCodeRepository - ProtectionCode persisted: id=11, operationRef=demo-tg-001
+2026-05-31 21:30:20 INFO  [pool-1-thread-8] r.m.otpguard.core.ProtectionService - Protection code issued: account=2, operation=demo-tg-001, channel=TELEGRAM, expiresAt=2026-05-31T18:35:20.448528Z
+2026-05-31 21:30:20 INFO  [pool-1-thread-8] r.m.o.server.CodeGenerationEndpoint - Code issued: account=2, operation=demo-tg-001, channel=TELEGRAM
+2026-05-31 21:30:20 INFO  [pool-1-thread-8] r.m.o.server.CodeGenerationEndpoint - ← POST /api/otp/generate 201 (462ms)
+2026-05-31 21:30:20 INFO  [pool-1-thread-10] r.m.o.s.CodeVerificationEndpoint - → POST /api/otp/validate
+2026-05-31 21:30:20 INFO  [pool-1-thread-10] r.m.o.r.ProtectionCodeRepository - Code consumed: id=8, account=2, operation=demo-file-001
+2026-05-31 21:30:20 INFO  [pool-1-thread-10] r.m.otpguard.core.ProtectionService - Code verified and consumed: account=2, operation=demo-file-001
+2026-05-31 21:30:20 INFO  [pool-1-thread-10] r.m.o.s.CodeVerificationEndpoint - Code verification: account=2, operation=demo-file-001, valid=true
+2026-05-31 21:30:20 INFO  [pool-1-thread-10] r.m.o.s.CodeVerificationEndpoint - ← POST /api/otp/validate 200 (13ms)
+2026-05-31 21:30:20 INFO  [pool-1-thread-2] r.m.o.s.CodeVerificationEndpoint - → POST /api/otp/validate
+2026-05-31 21:30:20 WARN  [pool-1-thread-2] r.m.otpguard.core.ProtectionService - Code verification failed: account=2, operation=demo-file-001
+2026-05-31 21:30:20 INFO  [pool-1-thread-2] r.m.o.s.CodeVerificationEndpoint - Code verification: account=2, operation=demo-file-001, valid=false
+2026-05-31 21:30:20 INFO  [pool-1-thread-2] r.m.o.s.CodeVerificationEndpoint - ← POST /api/otp/validate 200 (10ms)
+2026-05-31 21:30:20 INFO  [pool-1-thread-4] r.mifi.otpguard.server.AuthEndpoint - → POST /api/login
+2026-05-31 21:30:21 INFO  [pool-1-thread-4] r.mifi.otpguard.core.AccountService - Account authenticated: login=admin
+2026-05-31 21:30:21 INFO  [pool-1-thread-4] r.mifi.otpguard.server.AuthEndpoint - Account authenticated: admin
+2026-05-31 21:30:21 INFO  [pool-1-thread-4] r.mifi.otpguard.server.AuthEndpoint - ← POST /api/login 200 (229ms)
+2026-05-31 21:30:21 INFO  [pool-1-thread-6] r.m.o.server.AdminSettingsEndpoint - → GET /api/admin/config
+2026-05-31 21:30:21 INFO  [pool-1-thread-6] r.m.o.server.AdminSettingsEndpoint - Admin fetched settings
+2026-05-31 21:30:21 INFO  [pool-1-thread-6] r.m.o.server.AdminSettingsEndpoint - ← GET /api/admin/config 200 (11ms)
+2026-05-31 21:30:21 INFO  [pool-1-thread-9] r.m.o.server.AdminSettingsEndpoint - → GET /api/admin/config
+2026-05-31 21:30:21 WARN  [pool-1-thread-9] r.m.o.server.AdminSettingsEndpoint - GET /api/admin/config → 403 Admin access required
+2026-05-31 21:30:21 INFO  [pool-1-thread-9] r.m.o.server.AdminSettingsEndpoint - ← GET /api/admin/config 403 (1ms)
+2026-05-31 21:30:21 INFO  [pool-1-thread-10] r.m.o.server.RegistrationEndpoint - → POST /api/register
+2026-05-31 21:30:21 WARN  [pool-1-thread-10] r.m.o.server.RegistrationEndpoint - POST /api/register → 403 Administrator already exists – only one is allowed
+2026-05-31 21:30:21 INFO  [pool-1-thread-10] r.m.o.server.RegistrationEndpoint - ← POST /api/register 403 (21ms)
+2026-05-31 21:30:46 INFO  [expiry-watcher] r.m.o.r.ProtectionCodeRepository - Expired 1 outdated protection codes
+2026-05-31 21:30:46 INFO  [expiry-watcher] r.m.otpguard.core.ProtectionService - Expiry sweep: 1 codes marked EXPIRED
+2026-05-31 21:32:40 INFO  [pool-1-thread-2] r.m.o.server.CodeGenerationEndpoint - → GET /api/otp/generate
+2026-05-31 21:32:40 WARN  [pool-1-thread-2] r.m.o.server.CodeGenerationEndpoint - GET /api/otp/generate → 405 Method not allowed
+2026-05-31 21:32:40 INFO  [pool-1-thread-2] r.m.o.server.CodeGenerationEndpoint - ← GET /api/otp/generate 405 (1ms)
+2026-05-31 21:32:46 INFO  [expiry-watcher] r.m.o.r.ProtectionCodeRepository - Expired 1 outdated protection codes
+2026-05-31 21:32:46 INFO  [expiry-watcher] r.m.otpguard.core.ProtectionService - Expiry sweep: 1 codes marked EXPIRED

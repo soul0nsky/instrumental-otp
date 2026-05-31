@@ -1,0 +1,22 @@
+# ── Вариант А: MailHog (локальный эмулятор, рекомендуется для демо) ────────────
+# Запуск: docker run -d --name mailhog -p 1025:1025 -p 8025:8025 mailhog/mailhog
+# Веб-интерфейс с принятыми письмами: http://localhost:8025
+email.username=test@example.com
+email.password=anything
+email.from=otpguard@example.com
+mail.smtp.host=localhost
+mail.smtp.port=1025
+mail.smtp.auth=false
+mail.smtp.starttls.enable=false
+
+# ── Вариант Б: Gmail с App Password (реальная отправка) ──────────────────────
+# 1. Включить 2FA в Google Account → Security → 2-Step Verification
+# 2. Создать App Password → Security → App passwords → Other → "OTP Guard"
+# 3. Вставить 16-символьный пароль вида "xxxx xxxx xxxx xxxx"
+#email.username=yourname@gmail.com
+#email.password=xxxx xxxx xxxx xxxx
+#email.from=yourname@gmail.com
+#mail.smtp.host=smtp.gmail.com
+#mail.smtp.port=587
+#mail.smtp.auth=true
+#mail.smtp.starttls.enable=true
